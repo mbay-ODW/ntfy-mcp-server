@@ -16,8 +16,14 @@ dependencies = [
     "uvicorn>=0.30.0",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
 [project.scripts]
 ntfy-mcp-server = "ntfy_mcp_server.server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ntfy_mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
